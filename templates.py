@@ -13,14 +13,18 @@ _LISTS = [
                      "Channel 16 is for distress and calling.", [
         ("MA16", "VHF 16", "156.800"), ("MA12", "VHF 12", "156.600"), ("MA06", "VHF 06", "156.300"),
         ("L 01", "VHF L1", "155.500"), ("L 02", "VHF L2", "155.525"), ("L 03", "VHF L3", "155.650")]),
-    ("Sikringsradio, Norway", "Transmitting is only for registered radios with a subscription. "
-                              "This radio cannot send the emergency call.", [
-        ("Si02", "SIK 2", "143.800", "139.300"), ("Si03", "SIK 3", "139.225"), ("Si04", "SIK 4", "143.725"),
-        ("Si05", "SIK 5", "143.700", "139.200"), ("Si06", "SIK 6", "139.375"), ("Si07", "SIK 7", "143.750", "139.250"),
-        ("Si08", "SIK 8", "143.775", "139.275"), ("Si09", "SIK 9", "143.775"), ("Si10", "SIK 10", "143.675", "139.175"),
-        ("Si11", "SIK 11", "143.550", "139.050"), ("Si12", "SIK 12", "143.850", "139.350"),
-        ("S12A", "SIK12A", "143.625", "139.125"), ("S12B", "SIK12B", "143.825", "139.325"),
-        ("S12C", "SIK12C", "143.575", "139.075"), ("Si13", "SIK 13", "143.525", "139.025")]),
+    ("Sikringsradio direct, Norway", "Transmitting is only for registered radios with a subscription. "
+                                     "This radio cannot send the emergency call.", [
+        ("Si03", "SIK 3", "139.225"), ("Si04", "SIK 4", "143.725"), ("Si06", "SIK 6", "139.375"),
+        ("Si09", "SIK 9", "143.775")]),
+    ("Sikringsradio via base station, Norway", "Only useful within range of a base station. Transmitting is only for registered "
+                                               "radios with a subscription. This radio cannot send the emergency call.", [
+        ("Si02", "SIK 2", "143.800", "139.300"), ("Si05", "SIK 5", "143.700", "139.200"),
+        ("Si07", "SIK 7", "143.750", "139.250"), ("Si08", "SIK 8", "143.775", "139.275"),
+        ("Si10", "SIK 10", "143.675", "139.175"), ("Si11", "SIK 11", "143.550", "139.050"),
+        ("Si12", "SIK 12", "143.850", "139.350"), ("S12A", "SIK12A", "143.625", "139.125"),
+        ("S12B", "SIK12B", "143.825", "139.325"), ("S12C", "SIK12C", "143.575", "139.075"),
+        ("Si13", "SIK 13", "143.525", "139.025")]),
     ("Sanking (livestock gathering), Norway", "Transmitting is only for registered radios with a subscription.", [
         ("SA01", "SANK 1", "143.125"), ("SA02", "SANK 2", "138.625")]),
 ]

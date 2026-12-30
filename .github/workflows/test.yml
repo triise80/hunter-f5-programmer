@@ -11,6 +11,7 @@ jobs:
         python: ["3.9", "3.x"]
         exclude:
           - {os: macos-latest, python: "3.9"}
+          - {os: ubuntu-latest, python: "3.9"}  # GitHub has no Python 3.9 for this Ubuntu
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

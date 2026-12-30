@@ -78,8 +78,7 @@ Only channels and names are written, never settings or calibration.
 
 | | |
 |---|---|
-| Reading with this program | Works on a real F5, from a Mac |
-| Writing | The same steps have programmed a real F5 with an earlier command line tool. This window has so far only written to a simulated radio |
+| Reading and writing | Works on a real F5, from a Mac |
 | Low power | **Not confirmed.** The bit was found in the software of a related radio, and the F5 manual says the power is fixed at 5 W |
 | Windows and Linux | Automatic tests only, not with a radio connected |
 | Tones (CTCSS/DCS) | Kept if the radio has them, but cannot be edited |
