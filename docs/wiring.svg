@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" font-family="-apple-system, system-ui, 'Segoe UI', sans-serif" font-size="15" fill="#1b211d">
+  <title>Wiring between the computer, an Arduino Uno R3 and the 3.5 mm plug for the Hunter F5</title>
+  <rect width="920" height="480" fill="#fff"/>
+  <g fill="#f4f5f1" stroke="#1b211d" stroke-width="2">
+    <rect x="30" y="130" width="140" height="90" rx="8"/>
+    <rect x="270" y="70" width="210" height="220" rx="8"/>
+  </g>
+  <text x="100" y="172" text-anchor="middle" font-weight="600">Computer</text>
+  <text x="100" y="194" text-anchor="middle" font-size="13" fill="#5d675f">115200 baud</text>
+  <path d="M170 175H270" stroke="#1b211d" stroke-width="6"/>
+  <text x="220" y="162" text-anchor="middle" font-size="13">USB</text>
+  <text x="292" y="104" font-weight="600">Arduino Uno R3</text>
+  <text x="292" y="126" font-size="13" fill="#5d675f">arduino/f5-cable</text>
+  <g font-weight="600" text-anchor="end"><text x="462" y="165">A2</text><text x="462" y="245">GND</text></g>
+  <path d="M480 160H783V330" fill="none" stroke="#b4500f" stroke-width="3"/>
+  <path d="M480 240H725V330" fill="none" stroke="#1f4d33" stroke-width="3"/>
+  <circle cx="480" cy="160" r="5" fill="#b4500f"/><circle cx="480" cy="240" r="5" fill="#1f4d33"/>
+  <text x="500" y="148">Data, both directions, 3.3 V, 9600 baud</text>
+  <text x="500" y="228">Ground</text>
+  <g stroke="#1b211d" stroke-width="2">
+    <rect x="570" y="322" width="110" height="56" rx="8" fill="#5d675f"/>
+    <rect x="680" y="332" width="84" height="36" fill="#d9ddd5"/>
+    <rect x="764" y="332" width="6" height="36" fill="#1b211d"/>
+    <rect x="770" y="332" width="28" height="36" fill="#d9ddd5"/>
+    <rect x="798" y="332" width="6" height="36" fill="#1b211d"/>
+    <path d="M804 332h22l20 18-20 18h-22z" fill="#d9ddd5"/>
+  </g>
+  <circle cx="783" cy="332" r="5" fill="#b4500f"/><circle cx="725" cy="332" r="5" fill="#1f4d33"/>
+  <g text-anchor="middle"><text x="722" y="394">Sleeve</text><text x="784" y="394">Ring</text><text x="836" y="394">Tip</text></g>
+  <text x="836" y="412" text-anchor="middle" font-size="13" fill="#5d675f">not connected</text>
+  <text x="555" y="345" text-anchor="end" font-weight="600">3.5 mm stereo plug</text>
+  <text x="555" y="366" text-anchor="end" font-size="13" fill="#5d675f">into the 3.5 mm socket of the radio</text>
+  <text x="30" y="430" font-weight="600" fill="#a3201b">Leave the 2.5 mm socket empty.</text>
+  <text x="30" y="452" fill="#a3201b">A plug there can make the radio transmit with 5 W.</text>
+</svg>
