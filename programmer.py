@@ -18,7 +18,7 @@ from pathlib import Path
 
 import radio
 import templates
-from common import RadioError
+from common import TONES, RadioError
 
 try:
     from termios import error as TermiosError  # pyserial lets this one through on macOS and Linux
@@ -126,7 +126,8 @@ class Programmer:
         if action == "info":
             return {"name": radio.NAME, "channels": radio.CHANNELS, "name_length": radio.NAME_LENGTH[1],
                     "receive_only": radio.RECEIVE_ONLY,
-                    "templates": templates.for_radio(radio.NAME_LENGTH[1]), "ports": self.ports(), "backups": self.list_backups()}
+                    "templates": templates.for_radio(radio.NAME_LENGTH[1]), "tones": TONES,
+                    "ports": self.ports(), "backups": self.list_backups()}
         if action == "progress":
             return self.progress
         if action == "open":

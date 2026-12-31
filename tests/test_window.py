@@ -16,7 +16,7 @@ import demo  # noqa: E402
 import programmer  # noqa: E402
 import radio  # noqa: E402
 import templates  # noqa: E402
-from common import RadioError, to_hz, to_mhz  # noqa: E402
+from common import CTCSS, DCS, TONES, RadioError, to_hz, to_mhz, to_tone  # noqa: E402
 
 radio.PAUSE = 0
 
@@ -73,9 +73,12 @@ class Window(unittest.TestCase):
     def test_mistakes_stop_before_the_radio_is_touched(self):
         good = {"number": 1, "name": "A", "rx": "150", "tx": "150", "power": "high"}
         for change in ({"number": 0}, {"number": radio.CHANNELS + 1}, {"name": "Å"}, {"name": "x" * 9}, {"rx": "90"},
-                       {"rx": "abc"}, {"rx": "nan"}, {"tx": "500"}, {"power": "?"}, {"raw": "00"}):
+                       {"rx": "abc"}, {"rx": "nan"}, {"tx": "500"}, {"power": "?"}, {"raw": "00"},
+                       {"rx_tone": "67.1"}, {"tx_tone": "D024N"}, {"tx_tone": "D023"}):
             with self.assertRaises(RadioError, msg=change):
                 self.program.write(None, [{**good, **change}])
+        with self.assertRaisesRegex(RadioError, 'Slot 1: "67.1" is not a tone'):
+            self.program.write(None, [{**good, "rx_tone": "67.1"}])
         for channels in ([], [good, good]):
             with self.assertRaises(RadioError):
                 self.program.write(None, channels)
@@ -102,6 +105,16 @@ class Window(unittest.TestCase):
     def test_frequencies(self):
         self.assertEqual([to_mhz(to_hz(t)) for t in ("155.425", "155,5", " 143.90625 ")],
                          ["155.425", "155.500", "143.90625"])
+
+    def test_every_tone_survives_the_radio(self):
+        self.assertEqual((len(set(CTCSS)), len(set(DCS)), len(set(TONES))), (50, 104, 258))
+        base = self.program.read(None)["channels"][0]
+        for rx, tx in zip(TONES, reversed(TONES)):
+            image = radio.apply(bytes(self.radio.memory), [{**base, "rx_tone": rx, "tx_tone": tx}])
+            self.assertEqual([(c["rx_tone"], c["tx_tone"]) for c in radio.read_channels(image)], [(rx, tx)])
+
+    def test_tones_can_be_typed_in_several_ways(self):
+        self.assertEqual([to_tone(t) for t in ("67", "100,0", " d023i ", "", None)], ["67.0", "100.0", "D023I", "", ""])
 
     def test_server_needs_the_key(self):
         server = programmer.make_server(self.program, "secret")

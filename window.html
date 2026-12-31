@@ -18,7 +18,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 system-ui, "Segoe UI", sans-serif; }
-main { max-width: 60rem; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+main { max-width: 74rem; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
 h1 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 1.1rem; letter-spacing: -.01em; }
 .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .6rem; }
 .row > label { color: var(--muted); min-width: 6.5rem; }
@@ -36,14 +36,14 @@ button:disabled, select:disabled { opacity: .45; cursor: default; }
 progress { width: 100%; height: .5rem; accent-color: var(--accent); }
 .table { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-th { text-align: left; font-weight: 600; color: var(--muted); font-size: .85rem; padding: .6rem .5rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
-td { padding: .2rem .5rem; border-bottom: 1px solid var(--line); }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: .85rem; padding: .6rem .35rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: .2rem .35rem; border-bottom: 1px solid var(--line); }
 tr:last-child td { border-bottom: 0; }
 td input, td select { width: 100%; min-height: 2rem; padding: .2rem .45rem; border: 1px solid transparent; background: transparent; }
 td input:hover, td select:hover, td input:focus, td select:focus { border-color: var(--line); background: var(--page); }
-td.number input { width: 4rem; } td.name input { width: 6.5rem; } td.rx input { width: 6.5rem; }
-td.tx { min-width: 16rem; } td.tx div { display: flex; gap: .3rem; } td.tx input { width: 6.5rem; flex: none; border-color: var(--line); }
-td.power select { width: 5rem; }
+td.number input { width: 3.5rem; } td.name input { width: 5.5rem; } td.rx input { width: 6rem; }
+td.tx { min-width: 14.5rem; } td.tx div { display: flex; gap: .3rem; } td.tx input { width: 5.5rem; flex: none; border-color: var(--line); }
+td.power select { width: 5rem; } td.tone input { width: 5.5rem; }
 td.remove { text-align: right; } td.remove button { border-color: transparent; background: transparent; color: var(--muted); min-height: 2rem; padding: 0 .5rem; }
 td.remove button:hover { color: var(--error); }
 tr.changed td { background: var(--mark-bg); }
@@ -76,7 +76,7 @@ dialog .row { justify-content: flex-end; margin: 1.1rem 0 0; }
   <div id="message" role="status" aria-live="polite"><p></p></div>
   <div class="table">
     <table hidden>
-      <thead><tr><th>Slot</th><th>Name</th><th>Receive, MHz</th><th>Transmits on</th><th>Power</th><th></th><th></th></tr></thead>
+      <thead><tr><th>Slot</th><th>Name</th><th>Receive, MHz</th><th>Transmits on</th><th>Receive tone</th><th>Transmit tone</th><th>Power</th><th></th><th></th></tr></thead>
       <tbody></tbody>
     </table>
     <p class="empty">Plug in the cable, turn on the radio and press “Read from radio”.<br>This also saves a backup.</p>
@@ -86,6 +86,9 @@ dialog .row { justify-content: flex-end; margin: 1.1rem 0 0; }
     <span id="count" class="muted"></span>
     <button id="write" class="main" disabled>Write to radio</button>
   </div>
+  <datalist id="tones"></datalist>
+  <p class="muted">Tones are CTCSS (67.0) or DCS (D023N, or D023I for inverted). Empty means none. With a receive tone, the radio stays
+    silent unless the other radio sends the same tone.</p>
   <p class="muted">You are responsible for being allowed to transmit on the channels you add.</p>
 </main>
 <dialog id="confirm" aria-labelledby="question">
@@ -132,12 +135,13 @@ function fill(select, options, none) {
 async function loadInfo() {
   info = await ask('info');
   document.title = $('name').textContent = info.name + ' programmer';
+  $('tones').replaceChildren(...info.tones.map(t => new Option(t, t)));
   fill($('port'), info.ports.map(p => ({v: p.path, t: p.name})), 'No cable found');
   fill($('backup'), info.backups.map(b => ({v: b, t: b})), 'None yet');
   fill($('template'), info.templates.map((t, i) => ({v: String(i), t: `${t.title} (${t.channels.length})`})), '');
 }
 
-const fields = ({number, name, rx, tx, power}) => JSON.stringify([number, name, rx, tx, power]);
+const fields = ({number, name, rx, tx, power, rx_tone, tx_tone}) => JSON.stringify([number, name, rx, tx, power, rx_tone, tx_tone]);
 function diff() {
   if (!inRadio) return null;
   const old = new Map(inRadio.map(c => [c.number, c])), now = new Set(rows.map(c => c.number));
@@ -148,7 +152,7 @@ function make(type, properties, ...children) { const e = Object.assign(document.
 function input(c, field, label, extra = {}) {
   const i = make('input', {value: c[field], autocomplete: 'off', spellcheck: false, ...extra});
   i.setAttribute('aria-label', label);
-  i.oninput = () => { c[field] = field === 'number' ? Number(i.value) : field === 'name' ? i.value : i.value.trim().replace(',', '.'); update(); };
+  i.oninput = () => { c[field] = field === 'number' ? Number(i.value) : field === 'name' ? i.value : i.value.trim().toUpperCase().replace(',', '.'); update(); };
   return i;
 }
 function choice(value, label, options, changed) {
@@ -174,6 +178,11 @@ function line(c) {
   c.mark = make('span', {className: 'mark'});
   tr.append(td('number', input(c, 'number', 'Slot', {type: 'number', min: 1, max: info.channels})),
     td('name', input(c, 'name', 'Name, ' + slot, {maxLength: info.name_length})), td('rx', rx), td('tx', tx),
+    ...[['rx_tone', 'Receive tone, '], ['tx_tone', 'Transmit tone, ']].map(([field, label]) => {
+      const i = input(c, field, label + slot, {placeholder: 'None', maxLength: 5});
+      i.setAttribute('list', 'tones');
+      return td('tone', i);
+    }),
     td('power', choice(c.power, 'Power, ' + slot, [['high', 'High'], ['low', 'Low']], v => c.power = v)), td('', c.mark), td('remove', remove));
   c.tr = tr;
   return tr;
@@ -185,7 +194,7 @@ function update() {
   for (const c of rows) {
     const mark = d?.added.includes(c) ? 'New' : d?.changed.includes(c) ? 'Changed' : '';
     c.tr.className = mark ? 'changed' : '';
-    c.mark.textContent = [mark, c.tone && (c.tone === 'yes' ? 'Has tone' : 'Tone ' + c.tone)].filter(Boolean).join(', ');
+    c.mark.textContent = mark;
   }
   const started = rows.length > 0 || inRadio !== null;
   document.querySelector('table').hidden = !rows.length;
@@ -213,7 +222,7 @@ $('open').onclick = async () => {
 };
 function addRow(channel) {  // in the first free slot
   const used = new Set(rows.map(c => c.number)); let number = 1; while (used.has(number)) number++;
-  const c = {number, power: 'high', tone: '', raw: '', ...channel};
+  const c = {number, power: 'high', rx_tone: '', tx_tone: '', raw: '', ...channel};
   rows.push(c); document.querySelector('tbody').append(line(c));
   return c;
 }
@@ -241,7 +250,7 @@ $('write').onclick = () => {
 };
 $('cancel').onclick = () => $('confirm').close();
 $('yes').onclick = () => { $('confirm').close(); run(async () => {
-  const channels = rows.map(({number, name, rx, tx, power, raw}) => ({number, name, rx, tx, power, raw}));
+  const channels = rows.map(({tr, mark, ...channel}) => channel);
   const d = await ask('write', {port: $('port').value, channels});
   rows = d.channels; inRadio = structuredClone(d.channels); draw();
   return d.changed ? 'Done, and the whole memory has been verified. Turn the radio off and on.' : 'The radio already had these channels. Nothing was written.';

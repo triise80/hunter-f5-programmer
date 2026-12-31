@@ -19,11 +19,22 @@ class HunterF5(unittest.TestCase):
         self.assertEqual(image[0x1010:0x1020], b"S 01" + bytes(12))
         self.assertEqual(radio.apply(image, radio.read_channels(image)), image)
 
-    def test_power_changes_only_its_own_bits_and_tones_are_kept(self):
+    def test_tones(self):
+        channels = radio.read_channels(demo.factory_image())
+        channels[0].update(rx_tone="67.0", tx_tone="254.1")
+        channels[1].update(rx_tone="D023N", tx_tone="D754I")
+        image = radio.apply(demo.factory_image(), channels)
+        self.assertEqual(image[0x18:0x1C].hex(" "), "9e 02 ed 09")  # 670 and 2541
+        self.assertEqual(image[0x28:0x2C].hex(" "), "13 28 ec a9")  # 0x2800 + octal 023, 0xA800 + octal 754
+        self.assertEqual(radio.read_channels(image), radio.read_channels(radio.apply(image, radio.read_channels(image))))
+        self.assertEqual([(c["rx_tone"], c["tx_tone"]) for c in radio.read_channels(image)[:3]],
+                         [("67.0", "254.1"), ("D023N", "D754I"), ("", "")])
+
+    def test_power_changes_only_its_own_bits_and_unknown_tones_are_kept(self):
         image = bytearray(demo.factory_image())
         image[0x18:0x20] = bytes.fromhex("0670067005b10140")
         channels = radio.read_channels(bytes(image))
-        self.assertEqual(channels[0]["tone"], "yes")
+        self.assertEqual((channels[0]["rx_tone"], channels[0]["tx_tone"]), ("?", "?"))
         channels[0]["power"] = "low"
         new = radio.apply(bytes(image), channels)
         self.assertEqual([(i, a, b) for i, (a, b) in enumerate(zip(image, new)) if a != b], [(0x1D, 0xB1, 0x91)])

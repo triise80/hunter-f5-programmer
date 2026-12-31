@@ -40,7 +40,8 @@ The start word comes from the PC software of a related radio, the Argut A-24 LED
 |---|---|
 | 0–3 | receive frequency, BCD in units of 10 Hz, least significant pair first: `00 25 54 15` is 155.425 MHz |
 | 4–7 | transmit frequency, same format |
-| 8–11 | tones, `FF` is none. Not mapped, but kept |
+| 8–9 | receive tone, least significant byte first. `FF FF` is none. CTCSS is the tone times ten: `9E 02` is 670, or 67.0 Hz. DCS is the octal code plus `0x2800`, or `0xA800` when inverted: `13 28` is D023N. **Read from the related software, not measured on the air** |
+| 10–11 | transmit tone, same format |
 | 12 | `00` from the factory |
 | 13 | bits 5–6: power, 0 is low and 1 is high. Bit 4: 0 is 12.5 kHz, 1 is 25 kHz. `30` from the factory. **Read from the related software, not measured on the air** |
 | 14–15 | `00 FF` from the factory. Bit 0 of byte 14 is probably “include in scan” |

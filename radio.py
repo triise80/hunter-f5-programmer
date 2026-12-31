@@ -4,7 +4,7 @@ import struct
 import time
 from contextlib import contextmanager
 
-from common import RadioError, check, to_mhz
+from common import NO_TONE, TONES, UNKNOWN_TONE, RadioError, check, to_mhz
 
 NAME, SHORT_NAME = "Hunter F5", "f5"
 CABLE = "the Arduino Uno"
@@ -82,6 +82,17 @@ def _pack_frequency(hz):
     return bytes.fromhex(f"{hz // 10:08d}")[::-1]
 
 
+def _pack_tone(tone):
+    """CTCSS is the tone times ten, DCS is the octal code plus 0x2800, or 0xA800 when inverted. Least significant byte first."""
+    if not tone:
+        return NO_TONE
+    value = int(tone[1:4], 8) + (0xA800 if tone[4] == "I" else 0x2800) if tone[0] == "D" else int(tone.replace(".", ""))
+    return value.to_bytes(2, "little")
+
+
+_TONE_NAMES = {_pack_tone(tone): tone for tone in ("", *TONES)}
+
+
 def read_channels(image):
     channels = []
     for number in range(1, CHANNELS + 1):
@@ -95,7 +106,8 @@ def read_channels(image):
         channels.append({"number": number, "name": "".join(chr(b) for b in name if 32 <= b < 127).rstrip(),
                          "rx": to_mhz(rx), "tx": None if tx is None else to_mhz(tx),
                          "power": "high" if raw[13] & POWER else "low",
-                         "tone": "" if raw[8:12] == EMPTY else "yes", "raw": raw.hex()})
+                         "rx_tone": _TONE_NAMES.get(raw[8:10], UNKNOWN_TONE),
+                         "tx_tone": _TONE_NAMES.get(raw[10:12], UNKNOWN_TONE), "raw": raw.hex()})
     return channels
 
 
@@ -106,10 +118,13 @@ def apply(image, channels):
         new[number * BLOCK:(number + 1) * BLOCK] = b"\xff" * BLOCK
         new[NAMES + number * BLOCK:NAMES + (number + 1) * BLOCK] = bytes(BLOCK)
     for c in check(channels, CHANNELS, NAME_LENGTH, MHZ, BLANK):
-        raw = bytearray(c.raw)  # tones and flags we do not touch are kept
+        raw = bytearray(c.raw)  # flags we do not touch are kept
         if c.tx is None and raw[4:8] != EMPTY:
             raise RadioError(f"Slot {c.number}: receive only is not supported on the F5 yet.")
         raw[:8] = _pack_frequency(c.rx) + (EMPTY if c.tx is None else _pack_frequency(c.tx))
+        for start, tone in ((8, c.rx_tone), (10, c.tx_tone)):
+            if tone != UNKNOWN_TONE:
+                raw[start:start + 2] = _pack_tone(tone)
         if (c.power == "high") != bool(raw[13] & POWER):
             raw[13] = raw[13] & ~POWER | (HIGH if c.power == "high" else 0)
         new[c.number * BLOCK:(c.number + 1) * BLOCK] = raw

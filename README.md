@@ -8,6 +8,7 @@ You do not need to open the radio. Works on macOS, Windows and Linux.
 - Read the radio, with a backup every time
 - Add, change and remove channels, up to 99
 - High or low power per channel, and a separate transmit frequency if you need one
+- Tones (CTCSS and DCS) per channel, for receiving and transmitting
 - Ready-made lists: hunting (Sweden and Norway), maritime VHF, sikringsradio and sanking
 - Restore the channels from a backup
 
@@ -64,6 +65,14 @@ On Linux your user may need access to the port: `sudo usermod -aG dialout $USER`
 
 If something goes wrong, open the latest backup in the window and write it to the radio.
 
+## Tones
+
+Tones let a radio ignore others on the same frequency. Each channel can have one of 50 CTCSS tones (`67.0`) or 104 DCS codes (`D023N`, or
+`D023I` for inverted), and they can differ for receiving and transmitting. Pick from the list or type it. Empty means none.
+
+**With a receive tone, the radio stays silent unless the other radio sends the same tone.** You can still disturb others, and be
+disturbed by them.
+
 ## How it protects the radio
 
 Every write does the same steps, and stops at the first mismatch:
@@ -81,7 +90,7 @@ Only channels and names are written, never settings or calibration.
 | Reading and writing | Works on a real F5, from a Mac |
 | Low power | **Not confirmed.** The bit was found in the software of a related radio, and the F5 manual says the power is fixed at 5 W |
 | Windows and Linux | Automatic tests only, not with a radio connected |
-| Tones (CTCSS/DCS) | Kept if the radio has them, but cannot be edited |
+| Tones (CTCSS/DCS) | **Not confirmed.** The format was found in the software of a related radio, and has not been tried on the air |
 | Receive only | Not supported yet |
 
 The protocol and the memory map are described in [docs/protocol.md](docs/protocol.md).
