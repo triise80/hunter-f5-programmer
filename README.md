@@ -92,7 +92,7 @@ Only channels and names are written, never settings or calibration.
 | Reading and writing | Works on a real F5, from a Mac |
 | Low power | **Not confirmed.** The bit was found in the software of a related radio, and the F5 manual says the power is fixed at 5 W |
 | Windows and Linux | Automatic tests only, not with a radio connected |
-| Tones (CTCSS/DCS) | **Not confirmed.** The format was found in the software of a related radio, and has not been tried on the air |
+| Tones (CTCSS/DCS) | **Do not rely on them yet.** In the first test on the air, a receive tone did not keep the radio silent. The cause is not known |
 | Receive only | Not supported yet |
 
 The protocol and the memory map are described in [docs/protocol.md](docs/protocol.md).
