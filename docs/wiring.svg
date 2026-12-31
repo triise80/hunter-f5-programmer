@@ -6,11 +6,11 @@
     <rect x="270" y="70" width="210" height="220" rx="8"/>
   </g>
   <text x="100" y="172" text-anchor="middle" font-weight="600">Computer</text>
-  <text x="100" y="194" text-anchor="middle" font-size="13" fill="#5d675f">115200 baud</text>
+  <text x="100" y="194" text-anchor="middle" font-size="13" fill="#5d675f">9600 baud</text>
   <path d="M170 175H270" stroke="#1b211d" stroke-width="6"/>
   <text x="220" y="162" text-anchor="middle" font-size="13">USB</text>
   <text x="292" y="104" font-weight="600">Arduino Uno R3</text>
-  <text x="292" y="126" font-size="13" fill="#5d675f">arduino/f5-cable</text>
+  <text x="292" y="126" font-size="13" fill="#5d675f">arduino/radio-cable</text>
   <g font-weight="600" text-anchor="end"><text x="462" y="165">A2</text><text x="462" y="245">GND</text></g>
   <path d="M480 160H783V330" fill="none" stroke="#b4500f" stroke-width="3"/>
   <path d="M480 240H725V330" fill="none" stroke="#1f4d33" stroke-width="3"/>

@@ -41,8 +41,11 @@ No resistors are needed. A multimeter is useful for finding the ring and the sle
 
 ## Set up the Uno
 
-Do this once, with the plug out of the radio. Open [arduino/f5-cable/f5-cable.ino](arduino/f5-cable/f5-cable.ino) in the
+Do this once, with the plug out of the radio. Open [arduino/radio-cable/radio-cable.ino](arduino/radio-cable/radio-cable.ino) in the
 Arduino IDE, choose “Arduino Uno” and press Upload. Close the IDE afterwards, so it does not hold the port.
+
+The same Uno program also works for the Biltema 49-260, with [other wires](https://github.com/triise80/biltema-49-260-programmer/blob/main/docs/uno-cable.md).
+Both sets of wires can stay on the Uno, but connect only one radio at a time.
 
 ## Start the program
 
@@ -93,7 +96,7 @@ Only channels and names are written, never settings or calibration.
 
 | | |
 |---|---|
-| Reading and writing | Works on a real F5, from a Mac |
+| Reading and writing | Works on a real F5, from a Mac. The Uno program has since been extended to also support the Biltema 49-260. That version has read an F5, but not written one yet |
 | Low power | **Not confirmed.** The bit was found in the software of a related radio. The F5 manual lists 1 W and 5 W in the specifications, but also says the power is fixed at 5 W |
 | Windows and Linux | Automatic tests only, not with a radio connected |
 | Tones (CTCSS/DCS) | CTCSS works on the air: with 67.0, the F5 was silent for a radio with no tone and for one with 100.0, and opened for 67.0. DCS has not been tried |

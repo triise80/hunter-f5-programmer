@@ -36,7 +36,7 @@ The Uno needs a small program of its own to work as a cable. You do this once.
 
 1. Download and install the [Arduino IDE](https://www.arduino.cc/en/software).
 2. Connect the Uno to the computer with the USB cable.
-3. In the downloaded folder, open `arduino`, then `f5-cable`, and double-click **f5-cable.ino**.
+3. In the downloaded folder, open `arduino`, then `radio-cable`, and double-click **radio-cable.ino**.
 4. At the top of the window, open **Select Board** and choose **Arduino Uno**. If the IDE offers to install something for the board, say yes.
 5. Press the round button with an arrow (→), and wait until it says “Done uploading”.
 6. Close the Arduino IDE. If it stays open, it can block the cable.

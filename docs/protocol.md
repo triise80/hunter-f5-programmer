@@ -20,6 +20,8 @@ The start word comes from the PC software of a related radio, the Argut A-24 LED
 | `57`, address, `10`, 16 bytes | `06` |
 | `45` (`E`) | leaves programming mode |
 
+After `E` the radio does not answer the start word for 1.5 to 2 seconds, so the program waits 2.5 seconds between two sessions.
+
 **Never send `Erase` or `End`.** The related software uses those words to replace the firmware.
 
 ## Memory, 8192 bytes

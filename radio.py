@@ -8,8 +8,8 @@ from common import NO_TONE, TONES, UNKNOWN_TONE, RadioError, check, to_mhz
 
 NAME, SHORT_NAME = "Hunter F5", "f5"
 CABLE = "the Arduino Uno"
-BAUD, STARTUP = 115200, 2.0  # the Uno restarts when the port is opened
-PAUSE = 0.5                  # between two sessions
+BAUD, STARTUP = 9600, 2.0  # the Uno restarts when the port is opened
+PAUSE = 2.5                  # between two sessions. The radio does not answer for the first 1.5 to 2 seconds
 CHANNELS, NAME_LENGTH, MHZ = 99, (1, 4), (136, 174)
 RECEIVE_ONLY = False         # the format is not known
 
