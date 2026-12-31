@@ -22,11 +22,20 @@ class FakeRadio:
     def __init__(self, drops=None):
         self.memory, self.out, self.inside = bytearray(factory_image()), b"", False
         self.drops, self.written = drops, []  # drops: an address that is confirmed but not stored
+        self.zeros = 0                        # what piled up while the plug was out
+
+    @property
+    def in_waiting(self):
+        return min(self.zeros, 4096) or len(self.out)
 
     def reset_input_buffer(self):
-        self.out = b""
+        self.out, self.zeros = b"", max(0, self.zeros - 4096)
 
     def read(self, count):
+        if self.zeros:
+            count = min(count, self.zeros)
+            self.zeros -= count
+            return bytes(count)
         data, self.out = self.out[:count], self.out[count:]
         return data
 

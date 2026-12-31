@@ -30,11 +30,20 @@ def _ask(port, data, count):
     return port.read(count)
 
 
+def _empty(port):
+    """While the plug is out, the cable sends zeros. They pile up in the computer, where reset_input_buffer does not reach them all."""
+    port.reset_input_buffer()
+    end = time.monotonic() + 5
+    while port.in_waiting and time.monotonic() < end:
+        port.read(port.in_waiting)
+        time.sleep(0.02)
+
+
 @contextmanager
 def session(port):
     """The radio is in programming mode inside the block, and is released whatever happens."""
     for _ in range(4):
-        port.reset_input_buffer()
+        _empty(port)
         if _ask(port, b"SXOGZAO", 1) == ACK:
             break
     else:

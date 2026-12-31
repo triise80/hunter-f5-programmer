@@ -50,6 +50,11 @@ class HunterF5(unittest.TestCase):
             radio.write_block(fake, 0x07A0, bytes(16))
         self.assertEqual(fake.written, [])
 
+    def test_answers_after_the_plug_has_been_out(self):
+        fake = demo.FakeRadio()
+        fake.zeros = 100_000
+        self.assertEqual(radio.read(fake, lambda share: None), fake.memory)
+
     def test_rejects_mirrored_memory_and_silence(self):
         fake = demo.FakeRadio()
         fake.memory[0x1000:] = fake.memory[:0x1000]
