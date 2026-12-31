@@ -75,6 +75,10 @@ Tones let a radio ignore others on the same frequency. Each channel can have one
 **With a receive tone, the radio stays silent unless the other radio sends the same tone.** You can still disturb others, and be
 disturbed by them.
 
+The green light on the F5 comes on whenever something is on the channel, also when the tone keeps the speaker silent. If it blinks for no
+reason, noise is opening the squelch: hold the squelch key for two seconds, turn the channel knob to a higher level, and hold the key
+again to save. The F5 can also set the tone itself: hold the battery key for two seconds.
+
 ## How it protects the radio
 
 Every write does the same steps, and stops at the first mismatch:
@@ -90,9 +94,9 @@ Only channels and names are written, never settings or calibration.
 | | |
 |---|---|
 | Reading and writing | Works on a real F5, from a Mac |
-| Low power | **Not confirmed.** The bit was found in the software of a related radio, and the F5 manual says the power is fixed at 5 W |
+| Low power | **Not confirmed.** The bit was found in the software of a related radio. The F5 manual lists 1 W and 5 W in the specifications, but also says the power is fixed at 5 W |
 | Windows and Linux | Automatic tests only, not with a radio connected |
-| Tones (CTCSS/DCS) | **Do not rely on them yet.** In the first test on the air, a receive tone did not keep the radio silent. The cause is not known |
+| Tones (CTCSS/DCS) | CTCSS works on the air: with 67.0, the F5 was silent for a radio with no tone and for one with 100.0, and opened for 67.0. DCS has not been tried |
 | Receive only | Not supported yet |
 
 The protocol and the memory map are described in [docs/protocol.md](docs/protocol.md).
