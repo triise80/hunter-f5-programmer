@@ -3,6 +3,8 @@
 Program the hunting radio Hunter F5 140/155 MHz from your own computer, with an Arduino Uno as the cable.
 You do not need to open the radio. Works on macOS, Windows and Linux.
 
+**New to this?** Follow [the step-by-step guide](docs/step-by-step.md). It takes no experience.
+
 ![The program window](docs/window.jpg)
 
 - Read the radio, with a backup every time

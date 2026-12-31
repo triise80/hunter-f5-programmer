@@ -6,6 +6,6 @@ if not exist .venv\Scripts\python.exe py -3 -m venv .venv || python -m venv .ven
 .venv\Scripts\python programmer.py %*
 exit /b
 :error
-echo Python 3.9 or newer from python.org is needed.
+echo Something is missing. You need Python 3.9 or newer from python.org, and the internet the first time.
 pause
 exit /b 1
