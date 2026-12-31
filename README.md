@@ -96,7 +96,7 @@ Only channels and names are written, never settings or calibration.
 
 | | |
 |---|---|
-| Reading and writing | Works on a real F5, from a Mac. The Uno program has since been extended to also support the Biltema 49-260. That version has read an F5, but not written one yet |
+| Reading and writing | Works on a real F5, from a Mac. The same Uno program has also read and written a real Biltema 49-260 |
 | Low power | **Not confirmed.** The bit was found in the software of a related radio. The F5 manual lists 1 W and 5 W in the specifications, but also says the power is fixed at 5 W |
 | Windows and Linux | Automatic tests only, not with a radio connected |
 | Tones (CTCSS/DCS) | CTCSS works on the air: with 67.0, the F5 was silent for a radio with no tone and for one with 100.0, and opened for 67.0. DCS has not been tried |
